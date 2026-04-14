@@ -5,16 +5,7 @@ using System.Runtime.ExceptionServices;
 using System.Threading;
 
 
-static async MyTask printAsync()
-{
-    for (int i = 0; i < 10; i++) {
-        await MyTask.Delay(1000);
-        Console.WriteLine(i);
 
-    }
-}
-await printAsync();
-Console.ReadLine();
 static class MyThreadPool
 {
     private static readonly BlockingCollection<(Action , ExecutionContext)> _workItems = new BlockingCollection<(Action, ExecutionContext)>();
